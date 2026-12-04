@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import type { CategoriaEvento, Evento } from "../types/evento";
 
 const EVENTOS_MOCK: Evento[] = [
