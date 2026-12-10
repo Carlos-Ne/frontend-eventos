@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/* ========== TOKENS DO FIGMA ========== */
+@theme {
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --color-brand-blue: #12355b;
+  --color-brand-green: #6b9a23;
+  --color-page: #f1f5f9;
+}
+
+/* ========== BASE ========== */
+/* src/styles/layout.css */
+
+@layer base {
+  body {
+    @apply min-h-screen bg-[#f1f5f9] font-sans text-slate-700 antialiased;
+  }
+}
+
+@layer components {
+  /* Estrutura geral da aplicação */
+  .app-shell {
+    @apply min-h-screen flex flex-col bg-[#f1f5f9];
+  }
+
+  .page-container {
+    @apply mx-auto w-full max-w-6xl flex-1 px-6 py-8;
+  }
+
+  /* Topo da página: título à esquerda e botão principal à direita */
+  .page-header {
+    @apply flex flex-wrap items-center justify-between gap-4;
+  }
+
+  /* Barra de filtros logo abaixo do título */
+  .filter-bar {
+    @apply mt-6 flex flex-wrap items-center gap-3;
+  }
+
+  /* Grade de 3 colunas no desktop, igual ao Figma */
+  .cards-grid {
+    @apply mt-6 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3;
+  }
+
+  /* Estrutura base do card com botões alinhados na parte inferior */
+  .event-card {
+    @apply flex flex-col rounded-2xl bg-white p-5 shadow-xs;
+  }
+
+  .event-card-actions {
+    @apply mt-auto flex gap-3 pt-6;
+  }
+}
