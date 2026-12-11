@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Navbar from "./components/navbar";
 import Eventos from "./pages/eventos";
+import EventosCliente from "./pages/eventosC";
 
 export default function App() {
   return (
@@ -10,7 +11,9 @@ export default function App() {
         <main className="mx-auto max-w-6xl px-6 py-8">
           <Routes>
             <Route path="/" element={<Navigate to="/eventos" replace />} />
-            <Route path="/eventos" element={<Eventos />} />
+            <Route path="/admin/eventos" element={<Eventos />} />
+            <Route path="/eventos" element={<EventosCliente />} />
+
           </Routes>
         </main>
       </div>
