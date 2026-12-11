@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { CategoriaEvento, Evento } from "../types/evento";
-
+// Evento Admin page 👇
 const EVENTOS_MOCK: Evento[] = [
   {
     id: "1",
