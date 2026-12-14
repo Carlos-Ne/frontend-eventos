@@ -186,3 +186,93 @@
     @apply mt-2 text-xs text-slate-600;
   }
 }
+
+  /* ---------- Carrinho ---------- */
+  .carrinho-layout {
+    @apply mx-auto flex max-w-6xl items-start gap-6 px-6 py-6;
+  }
+
+  .carrinho-main {
+    @apply flex flex-1 flex-col gap-4;
+  }
+
+  .panel {
+    @apply rounded-2xl bg-white p-5 shadow-sm;
+  }
+
+  .panel-bar {
+    @apply flex items-center justify-between text-xs text-brand-blue;
+  }
+
+  .check-label {
+    @apply flex cursor-pointer items-center gap-3 text-xs text-brand-blue;
+  }
+
+  .checkbox {
+    @apply h-4 w-4 cursor-pointer accent-brand-green;
+  }
+
+  .link-action {
+    @apply cursor-pointer text-xs text-sky-700 hover:underline;
+  }
+
+  .cart-item {
+    @apply flex items-center gap-4 border-b border-slate-100 py-4 first:pt-0 last:border-b-0 last:pb-0;
+  }
+
+  .cart-item-image {
+    @apply flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-xs text-slate-600;
+  }
+
+  .cart-item-info {
+    @apply flex flex-1 flex-col gap-1;
+  }
+
+  .cart-item-title {
+    @apply text-sm font-bold text-brand-blue;
+  }
+
+  .cart-item-meta {
+    @apply text-xs text-slate-500;
+  }
+
+  .cart-item-price {
+    @apply text-lg font-bold text-brand-blue;
+  }
+
+  .cart-empty {
+    @apply py-10 text-center text-sm text-slate-500;
+  }
+
+  /* ---------- Resumo da compra ---------- */
+  .resumo {
+    @apply w-80 shrink-0 rounded-2xl bg-white p-5 shadow-sm;
+  }
+
+  .resumo-title {
+    @apply mb-4 text-sm font-bold text-brand-blue;
+  }
+
+  .resumo-row {
+    @apply mb-2 flex justify-between text-xs text-slate-500;
+  }
+
+  .resumo-free {
+    @apply text-brand-green;
+  }
+
+  .resumo-total {
+    @apply my-4 flex items-center justify-between border-t border-slate-100 pt-4 text-sm font-bold text-brand-blue;
+  }
+
+  .resumo-total-valor {
+    @apply text-2xl;
+  }
+
+  .resumo-note {
+    @apply mb-4 text-xs text-slate-500;
+  }
+
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
