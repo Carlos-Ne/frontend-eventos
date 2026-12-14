@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import FiltrosBazar from "../../components/filtrosBazar";
 import ProdutoCard from "../../components/produtoCard";
+import { useCarrinho } from "../../data/carrinhoContext";
 import { produtos, type Categoria } from "../../data/produto";
 
 type Ordem = "recentes" | "menor" | "maior";
@@ -11,7 +12,8 @@ export default function BazarVitrine() {
   const [precoMax, setPrecoMax] = useState(100);
   const [busca, setBusca] = useState("");
   const [ordem, setOrdem] = useState<Ordem>("recentes");
-  const [carrinho, setCarrinho] = useState<number[]>([]);
+
+  const { itens, noCarrinho, adicionar } = useCarrinho();
 
   const lista = useMemo(() => {
     const termo = busca.trim().toLowerCase();
@@ -27,10 +29,6 @@ export default function BazarVitrine() {
       });
   }, [categoria, precoMax, busca, ordem]);
 
-  function adicionar(id: number) {
-    setCarrinho((atual) => [...atual, id]);
-  }
-
   return (
     <>
       <div className="border-y border-slate-100 bg-white">
@@ -39,9 +37,7 @@ export default function BazarVitrine() {
             ← Eventos
           </Link>
 
-          <h1 className="topbar-title shrink-0">
-            Bazar Beneficente de Natal
-          </h1>
+          <h1 className="topbar-title shrink-0">Bazar Beneficente de Natal</h1>
 
           <div className="topbar-actions">
             <input
@@ -52,7 +48,9 @@ export default function BazarVitrine() {
               onChange={(e) => setBusca(e.target.value)}
             />
             <button type="button" className="btn btn-dark shrink-0">
-              Carrinho ({carrinho.length})
+              <Link to="/bazar/:id/carrinho">
+                Carrinho ({itens.length})
+              </Link>
             </button>
           </div>
         </div>
@@ -69,7 +67,8 @@ export default function BazarVitrine() {
         <main className="bazar-content">
           <div className="bazar-toolbar">
             <span className="bazar-count">
-              {lista.length} {lista.length === 1 ? "item disponível" : "itens disponíveis"}
+              {lista.length}{" "}
+              {lista.length === 1 ? "item disponível" : "itens disponíveis"}
             </span>
 
             <select
@@ -85,7 +84,12 @@ export default function BazarVitrine() {
 
           <section className="produtos-grid">
             {lista.map((p) => (
-              <ProdutoCard key={p.id} produto={p} onAdicionar={adicionar} />
+              <ProdutoCard
+                key={p.id}
+                produto={p}
+                jaNoCarrinho={noCarrinho(p.id)}
+                onAdicionar={adicionar}
+              />
             ))}
           </section>
         </main>
