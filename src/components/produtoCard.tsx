@@ -1,16 +1,16 @@
-import type { Produto } from "../data/produto";
+import { formatarPreco, type Produto } from "../data/produto";
 
 type Props = {
   produto: Produto;
-  onAdicionar: (id: number) => void;
+  jaNoCarrinho: boolean;
+  onAdicionar: (produto: Produto) => void;
 };
 
-export default function ProdutoCard({ produto, onAdicionar }: Props) {
-  const preco = produto.preco.toLocaleString("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-  });
-
+export default function ProdutoCard({
+  produto,
+  jaNoCarrinho,
+  onAdicionar,
+}: Props) {
   return (
     <article className="card">
       {produto.imagem ? (
@@ -21,15 +21,16 @@ export default function ProdutoCard({ produto, onAdicionar }: Props) {
 
       <h3 className="card-title">{produto.nome}</h3>
       <p className="card-text">{produto.detalhes}</p>
-      <p className="produto-preco">{preco}</p>
+      <p className="produto-preco">{formatarPreco(produto.preco)}</p>
 
       <div className="produto-actions">
         <button
           type="button"
-          className="btn btn-primary btn-block"
-          onClick={() => onAdicionar(produto.id)}
+          className="btn btn-primary btn-block disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+          disabled={jaNoCarrinho}
+          onClick={() => onAdicionar(produto)}
         >
-          Adicionar ao carrinho
+          {jaNoCarrinho ? "No carrinho" : "Adicionar ao carrinho"}
         </button>
       </div>
     </article>

@@ -1,6 +1,9 @@
 import { NavLink } from "react-router-dom";
 
-const links = [{ to: "/alunos", label: "Alunos" }];
+const links = [{ 
+  to: "/alunos", label: "Alunos" },
+  { to: "/eventos", label: "Eventos" },
+];
 
 export default function Navbar() {
   return (
