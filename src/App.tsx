@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Navbar from "./components/navbar";
 import Eventos from "./pages/eventos";
 import EventosCliente from "./pages/eventosC";
+import BazarVitrine from "./pages/bazar/bazarVitrine";
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
             <Route path="/" element={<Navigate to="/eventos" replace />} />
             <Route path="/admin/eventos" element={<Eventos />} />
             <Route path="/eventos" element={<EventosCliente />} />
+            <Route path="/bazar/:id" element={<BazarVitrine />} />
 
           </Routes>
         </main>
