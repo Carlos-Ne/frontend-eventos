@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import EventoCard, { type Evento } from "../components/eventoCard";
+import { EventoClienteCard, type Evento } from "../components/eventoCard";
+
+// Evento cliente page 👇
 
 const EVENTOS: Evento[] = [
   { id: 1, titulo: "Bazar de Natal", descricao: "Ativo · 124 itens à venda", tipo: "Bazar" },
@@ -26,9 +27,6 @@ export default function EventosPage() {
     <main className="page-container">
       <header className="page-header">
         <h1 className="page-title">Eventos para arrecadação</h1>
-        <Link to="/eventos/novo" className="btn btn-primary btn-novo">
-          + Novo evento
-        </Link>
       </header>
 
       <div className="filter-bar">
@@ -49,7 +47,7 @@ export default function EventosPage() {
 
       <section className="cards-grid">
         {eventosFiltrados.map((evento) => (
-          <EventoCard key={evento.id} evento={evento} />
+          <EventoClienteCard key={evento.id} evento={evento} />
         ))}
       </section>
     </main>
