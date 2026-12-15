@@ -276,3 +276,139 @@
   .btn:disabled {
     @apply cursor-not-allowed opacity-50;
   }
+
+    /* ---------- Checkout ---------- */
+  .topbar-step {
+    @apply ml-auto text-xs text-slate-500;
+  }
+
+  .checkout-layout {
+    @apply mx-auto grid max-w-6xl grid-cols-1 items-start gap-10 px-6 py-8 lg:grid-cols-[1fr_30rem];
+  }
+
+  .checkout-title {
+    @apply mb-4 text-xl font-bold text-brand-blue;
+  }
+
+  .checkout-subtitle {
+    @apply mb-3 mt-8 text-base font-bold text-brand-blue;
+  }
+
+  .field {
+    @apply mb-5 flex flex-col gap-2;
+  }
+
+  .field-label {
+    @apply text-sm font-medium text-brand-blue;
+  }
+
+  .field-input {
+    @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:border-brand-blue;
+  }
+
+  .option {
+    @apply mb-3 flex cursor-pointer items-center gap-3 text-sm text-slate-800;
+  }
+
+  .option input {
+    @apply h-4 w-4 cursor-pointer accent-brand-green;
+  }
+
+  /* ---------- Resumo + Pix ---------- */
+  .checkout-resumo {
+    @apply rounded-2xl bg-white p-8 shadow-sm;
+  }
+
+  .checkout-resumo-title {
+    @apply mb-4 text-xl font-bold text-black;
+  }
+
+  .checkout-line {
+    @apply mb-2 flex justify-between text-sm text-slate-500;
+  }
+
+  .checkout-total {
+    @apply mt-5 flex justify-between text-base font-bold text-brand-blue;
+  }
+
+  .pix-qr {
+    @apply my-6 ml-auto flex h-44 w-44 items-center justify-center rounded-2xl border border-slate-200 bg-slate-100 p-4 text-center text-sm text-slate-700;
+  }
+
+  .pix-info {
+    @apply mb-5 text-left text-sm text-slate-700;
+  }
+
+  .pix-status {
+    @apply mt-3 text-center text-sm font-bold text-slate-500;
+  }
+
+  .pix-status-pago {
+    @apply text-brand-green;
+  }
+
+    /* ---------- Formulário de evento (admin) ---------- */
+  .form-page {
+    @apply mx-auto max-w-6xl px-6 py-6;
+  }
+
+  .steps {
+    @apply mb-6 flex flex-wrap gap-3;
+  }
+
+  .step {
+    @apply cursor-pointer rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-500 transition hover:border-brand-blue;
+  }
+
+  .step-ativo {
+    @apply border-brand-blue bg-brand-blue text-white;
+  }
+
+  .form-layout {
+    @apply grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_25rem];
+  }
+
+  .form-card {
+    @apply rounded-2xl bg-white p-6 shadow-sm;
+  }
+
+  .field-row {
+    @apply grid grid-cols-1 gap-6 sm:grid-cols-2;
+  }
+
+  .field-textarea {
+    @apply min-h-24 resize-y;
+  }
+
+  .upload {
+    @apply flex min-h-20 cursor-pointer items-center justify-center rounded-lg border border-dashed border-slate-300 px-4 py-4 text-center text-xs text-slate-500 transition hover:border-brand-blue;
+  }
+
+  /* ---------- Prévia do público ---------- */
+  .preview-title {
+    @apply mb-3 text-sm font-bold text-brand-blue;
+  }
+
+  .preview-card {
+    @apply rounded-2xl bg-white p-5 shadow-sm;
+  }
+
+  .preview-cover {
+    @apply flex h-36 w-full items-center rounded-xl bg-slate-100 px-3 text-sm text-slate-800;
+  }
+
+  .preview-name {
+    @apply mt-4 text-base font-bold text-brand-blue;
+  }
+
+  .preview-meta {
+    @apply mt-1 text-xs text-slate-500;
+  }
+
+  .preview-note {
+    @apply my-6 text-xs text-slate-500;
+  }
+
+  .form-actions {
+    @apply flex flex-col gap-3;
+  }
