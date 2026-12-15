@@ -1,9 +1,11 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import { useCarrinho } from "../../data/carrinhoContext";
 import { formatarPreco } from "../../data/produto";
 
 export default function Carrinho() {
+  const navigate = useNavigate();
   const { id } = useParams();
+  const eventoId = id ?? "1";
   const {
     itens,
     selecionados,
@@ -13,19 +15,18 @@ export default function Carrinho() {
     alternarTodos,
     remover,
     removerSelecionados,
-    finalizarCompra,
   } = useCarrinho();
 
   return (
     <>
       <header className="topbar">
-        <Link to={`/eventos/${id}`} className="topbar-back">
+        <Link to={`/eventos/${eventoId}`} className="topbar-back">
           ← Voltar ao bazar
         </Link>
         <h1 className="topbar-title">Bazar Beneficente de Natal · Carrinho</h1>
 
         <div className="topbar-actions">
-          <Link to={`/eventos/${id}`} className="link-action">
+          <Link to={`/eventos/${eventoId}`} className="link-action">
             Continuar comprando
           </Link>
         </div>
@@ -114,7 +115,7 @@ export default function Carrinho() {
           <button
             className="btn btn-primary btn-block py-3"
             disabled={selecionados.length === 0}
-            onClick={finalizarCompra}
+            onClick={() => navigate(`/bazar/${eventoId}/carrinho/finalizarcompras`)}
           >
             Comprar ({selecionados.length})
           </button>

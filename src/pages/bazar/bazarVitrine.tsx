@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import FiltrosBazar from "../../components/filtrosBazar";
 import ProdutoCard from "../../components/produtoCard";
 import { useCarrinho } from "../../data/carrinhoContext";
@@ -14,6 +14,9 @@ export default function BazarVitrine() {
   const [ordem, setOrdem] = useState<Ordem>("recentes");
 
   const { itens, noCarrinho, adicionar } = useCarrinho();
+
+  const { id } = useParams();
+  const navigate = useNavigate();
 
   const lista = useMemo(() => {
     const termo = busca.trim().toLowerCase();
@@ -47,10 +50,9 @@ export default function BazarVitrine() {
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
             />
-            <button type="button" className="btn btn-dark shrink-0">
-              <Link to="/bazar/:id/carrinho">
+            <button type="button" className="btn btn-dark shrink-0"
+              onClick={() => navigate(`/bazar/${id}/carrinho`)}>
                 Carrinho ({itens.length})
-              </Link>
             </button>
           </div>
         </div>
