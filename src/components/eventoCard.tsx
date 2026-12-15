@@ -10,18 +10,24 @@ export type Evento = {
   imagemUrl?: string;
 };
 
-type EventoCardProps = {
+type EventoCardBaseProps = {
   evento: Evento;
+  mostrarEditar?: boolean;
 };
 
-export default function EventoCard({ evento }: EventoCardProps) {
-  const destinoAbrir = evento.id === 1 ? `/bazar/${evento.id}` : `/eventos/${evento.id}`;
+function EventoCardBase({ evento, mostrarEditar = false }: EventoCardBaseProps) {
+  const destinoAbrir =
+    evento.id === 1 ? `/bazar/${evento.id}` : `/eventos/${evento.id}`;
 
   return (
     <article className="event-card">
       <div className="event-card-media">
         {evento.imagemUrl ? (
-          <img src={evento.imagemUrl} alt={evento.titulo} className="event-card-img" />
+          <img
+            src={evento.imagemUrl}
+            alt={evento.titulo}
+            className="event-card-img"
+          />
         ) : (
           <span>imagem do evento</span>
         )}
@@ -34,10 +40,30 @@ export default function EventoCard({ evento }: EventoCardProps) {
         <Link to={destinoAbrir} className="btn btn-primary flex-1">
           Abrir
         </Link>
-        <Link to={`/eventos/${evento.id}/editar`} className="btn btn-outline flex-1">
-          Editar
-        </Link>
+
+        {mostrarEditar && (
+          <Link
+            to={`/admin/eventos/${evento.id}/editar`}
+            className="btn btn-outline flex-1"
+          >
+            Editar
+          </Link>
+        )}
       </div>
     </article>
   );
 }
+
+type EventoCardProps = {
+  evento: Evento;
+};
+
+export function EventoAdmCard({ evento }: EventoCardProps) {
+  return <EventoCardBase evento={evento} mostrarEditar />;
+}
+
+export function EventoClienteCard({ evento }: EventoCardProps) {
+  return <EventoCardBase evento={evento} mostrarEditar={false} />;
+}
+
+export default EventoAdmCard;
